@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagina Bart</title>
+    
+    <!-- MODIFICACIÓN: Importamos una fuente moderna (Inter) desde Google Fonts para mejorar la tipografía general -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- MODIFICACIÓN: Agregamos estilos CSS internos con variables para el manejo dinámico de temas (claro/oscuro) -->
+    <style>
+        /* Definición de variables de colores para el TEMA CLARO (por defecto) */
+        :root {
+            --bg-color: #f4f7f6; /* Color de fondo general de la página */
+            --card-bg: #ffffff;  /* Color de fondo para las tarjetas/contenedores */
+            --text-color: #333333; /* Color principal del texto */
+            --text-muted: #666666; /* Color secundario para textos menos relevantes */
+            --primary-color: #4f46e5; /* Color de acento moderno (Azul/Violeta) */
+            --primary-hover: #4338ca; /* Color de acento al pasar el mouse */
+            --nav-bg: #ffffff; /* Fondo de la barra de navegación */
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05); /* Sombra suave */
+        }
+
+        /* Definición de variables de colores cuando se activa la clase 'dark-theme' en el elemento <html> */
+        [data-theme="dark"] {
+            --bg-color: #0f172a; /* Fondo oscuro elegante */
+            --card-bg: #1e293b;  /* Fondo de tarjeta oscuro */
+            --text-color: #f8fafc; /* Texto claro */
+            --text-muted: #94a3b8; /* Texto secundario claro */
+            --primary-color: #6366f1; /* Tono de acento brillante para modo oscuro */
+            --primary-hover: #818cf8;
+            --nav-bg: #1e293b;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Estilos generales y reseteo básico de la página */
+        body {
+            font-family: 'Inter', sans-serif; /* Aplicamos la fuente moderna */
+            background-color: var(--bg-color); /* Usamos la variable de fondo */
+            color: var(--text-color); /* Usamos la variable de texto */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            transition: background-color 0.3s ease, color 0.3s ease; /* Transición suave al cambiar de tema */
+        }
+
+        /* MODIFICACIÓN: Estilos modernos para la cabecera y barra de navegación unificadas */
+        header {
+            background-color: var(--card-bg);
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* MODIFICACIÓN: Estilo para el botón de cambio de tema */
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        /* Barra de navegación moderna */
+        nav {
+            background-color: var(--nav-bg);
+            padding: 0.75rem 2rem;
+            display: flex;
+            gap: 1.5rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* MODIFICACIÓN: Contenedor principal con diseño centrado y aspecto de tarjeta moderna */
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        section {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 16px; /* Bordes redondeados modernos */
+            box-shadow: var(--shadow);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        section h2 {
+            margin-top: 0;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        section p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* MODIFICACIÓN: Estilo responsivo para la imagen */
+        section img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        /* Pie de página moderno y sutil */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            background-color: var(--card-bg);
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MODIFICACIÓN: Agregamos un contenedor header que incluye el título y el botón interactivo -->
+    <header>
+        <h1>Pagina Bart</h1>
+        <!-- Botón para alternar el tema. Llama a la función de JavaScript 'toggleTheme()' al hacer clic -->
+        <button class="theme-toggle" onclick="toggleTheme()">🌓 Cambiar Tema</button>
+    </header>
+
+    <!-- Navegación optimizada -->
+    <nav>
+        <a href="index.html">Bart 1</a>
+        <a href="servicios.html">Bart 2</a>
+        <a href="contacto.html">Bart 3</a>
+    </nav>
+
+    <!-- Sección principal estructurada como tarjeta -->
+    <main>
+        <section>
+            <h2>Hola</h2>
+            <p>Esta es mi pagina bart</p>
+            <img src="img/image.png" alt="Imagen descriptiva">
+        </section>
+    </main> 
+
+    <footer>
+        <p>&copy; 2026 Mi pagina</p>
+    </footer> 
+
+    <!-- MODIFICACIÓN: Script en JavaScript para habilitar la lógica del cambio de tema -->
+    <script>
+        // Función que se ejecuta al presionar el botón de cambiar tema
+        function toggleTheme() {
+            const htmlElement = document.documentElement; // Obtenemos la etiqueta raíz <html>
+            const currentTheme = htmlElement.getAttribute('data-theme'); // Leemos el tema actual
+
+            // Si el tema actual es oscuro, lo cambiamos a claro; de lo contrario, lo ponemos oscuro
+            if (currentTheme === 'dark') {
+                htmlElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light'); // Guardamos la preferencia en el navegador
+            } else {
+                htmlElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark'); // Guardamos la preferencia en el navegador
+            }
+        }
+
+        // MODIFICACIÓN: Al cargar la página, verificamos si el usuario ya tenía un tema guardado previamente
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        });
+    </script>
+</body>
+</html>
